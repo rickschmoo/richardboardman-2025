@@ -8,7 +8,7 @@ test.describe("home page", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /turn new technology into useful, inclusive systems/i,
+        name: /platform foundations behind complex, AI-enabled products/i,
       }),
     ).toBeVisible();
 
@@ -26,7 +26,8 @@ test.describe("home page", () => {
 
     const expectedTargets = [
       ["Work", "#work"],
-      ["Background", "#background"],
+      ["Evidence", "#evidence"],
+      ["Approach", "#principles"],
       ["Contact", "#contact"],
     ] as const;
 
@@ -37,35 +38,65 @@ test.describe("home page", () => {
       );
       await expect(page.locator(target)).toBeVisible();
     }
+
+    await expect(page.getByRole("navigation").getByRole("link", { name: "PhD" })).toHaveAttribute(
+      "href",
+      "/phd",
+    );
   });
 
   test("renders expected outbound profile links", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("link", { name: "Connect on LinkedIn" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "LinkedIn" }).first()).toHaveAttribute(
       "href",
       "https://linkedin.com/in/richardboardman",
     );
-    await expect(page.getByRole("link", { name: "View GitHub" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "PhD research" }).first()).toHaveAttribute(
       "href",
-      "https://github.com/rickschmoo",
+      "/phd",
     );
-    await expect(page.getByRole("link", { name: "PhD thesis" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Thesis repository" })).toHaveAttribute(
       "href",
       "https://github.com/rickschmoo/phd-thesis-cross-tool-pim-2004",
     );
-    await expect(page.getByRole("link", { name: "SF Star Wars Meetup" })).toHaveAttribute(
-      "href",
-      "https://www.meetup.com/SF-Star-Wars-Meetup/",
-    );
-    await expect(page.getByRole("link", { name: "source" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Site source" })).toHaveAttribute(
       "href",
       "https://github.com/rickschmoo/richardboardman-2026",
     );
   });
 
-  test("has no automatically detectable accessibility violations", async ({ page }) => {
+  test("has no automatically detectable accessibility violations on the homepage", async ({ page }) => {
     await page.goto("/");
+
+    const results = await new AxeBuilder({ page }).analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+});
+
+test.describe("PhD page", () => {
+  test("renders the PhD research content and navigation", async ({ page }) => {
+    await page.goto("/phd");
+
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: /improving tool support for personal information management/i,
+      }),
+    ).toBeVisible();
+
+    await expect(page.getByText(/research problem/i)).toBeVisible();
+    await expect(page.getByText(/WorkspaceMirror explored consistency/i)).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open thesis repository" })).toHaveAttribute(
+      "href",
+      "https://github.com/rickschmoo/phd-thesis-cross-tool-pim-2004",
+    );
+    await expect(page.getByRole("link", { name: "Back to homepage" })).toHaveAttribute("href", "/");
+  });
+
+  test("has no automatically detectable accessibility violations on the PhD page", async ({ page }) => {
+    await page.goto("/phd");
 
     const results = await new AxeBuilder({ page }).analyze();
 

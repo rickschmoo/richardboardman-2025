@@ -13,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Richard Boardman | Engineering Leader",
+  title: "Richard Boardman | AI Product Platform Engineering Leader",
   description:
-    "Engineering leader focused on AI transformation, accessibility, design systems, executive operations, and product platforms.",
+    "Senior engineering leader focused on AI product platforms, UI platform, admin experience, developer experience, accessibility, and product quality.",
   openGraph: {
-    title: "Richard Boardman | Engineering Leader",
+    title: "Richard Boardman | AI Product Platform Engineering Leader",
     description:
-      "Engineering leader focused on AI transformation, accessibility, design systems, executive operations, and product platforms.",
+      "Senior engineering leader focused on AI product platforms, UI platform, admin experience, developer experience, accessibility, and product quality.",
     url: "https://www.richardboardman.com",
     siteName: "Richard Boardman",
     type: "website",
